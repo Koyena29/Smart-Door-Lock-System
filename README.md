@@ -2,67 +2,75 @@
 
 **Keyless entry with an Arduino Uno: type the PIN, and the door unlocks itself.**
 
-Physical keys can be lost, stolen or copied. This project replaces them with a 4-digit PIN entered on a 4x4 keypad. A correct PIN lights the green LED, sounds a beep and turns a servo to unlock the door, which locks again after 5 seconds. A wrong PIN keeps the door locked and triggers the red LED and a warning tone. A 16x2 LCD guides the user at every step.
+Physical keys can be lost, stolen, or copied. This project replaces them with a 4-digit PIN entered on a 4×4 matrix keypad. A correct PIN lights the green LED, sounds a confirmation beep, and rotates a servo motor to unlock the door, which automatically re-locks after 5 seconds. A wrong PIN keeps the door locked and triggers the red LED alongside a warning tone. A 16×2 LCD guides the user at every step.
 
 Designed and simulated in Tinkercad Circuits using low-cost, open-source hardware.
 
-![Circuit](images/circuit.png)
-
 ## Features
 
-- 4-digit PIN entry on a 4x4 matrix keypad
-- Status messages on a 16x2 LCD
-- Servo-based lock with automatic re-lock
-- Green LED and beep on success; red LED and low tone on a wrong PIN
+- **4-Digit PIN Authentication:** Keyless entry via a 4×4 matrix keypad.
+- **Real-Time Visual Guidance:** Step-by-step status messages displayed on a 16×2 LCD.
+- **Automated Servo Locking:** Rotates to `90°` to unlock on a valid PIN and automatically returns to `0°` after 5 seconds.
+- **Audio-Visual Alerts:** Green LED and confirmation beep on access granted; red LED and low warning tone on an incorrect PIN.
 
 ## Components
 
-Arduino Uno, 4x4 keypad, 16x2 LCD, servo motor, piezo buzzer, red and green LEDs, resistors, jumper wires.
+- Arduino Uno (ATmega328P)
+- 4×4 Matrix Keypad
+- 16×2 Liquid Crystal Display (LCD)
+- Micro Servo Motor
+- Piezo Buzzer
+- Red and Green LEDs
+- Current-limiting Resistors & Jumper Wires
 
-## Pin connections
+## Pin Connections
 
-| Part | Arduino pin |
+| Component / Part | Arduino Pin |
 |---|---|
-| LCD RS, E, D4-D7 | 12, 11, 5, 4, 3, 2 |
-| Keypad rows 1-4 | A0, A1, A2, A3 |
-| Keypad columns 1-4 | A4, A5, 6, 7 |
-| Buzzer | 8 |
-| Green LED | 9 |
-| Red LED | 10 |
-| Servo signal | 13 |
+| LCD `RS, E, D4–D7` | `12, 11, 5, 4, 3, 2` |
+| Keypad Rows `1–4` | `A0, A1, A2, A3` |
+| Keypad Columns `1–4` | `A4, A5, 6, 7` |
+| Piezo Buzzer | `8` |
+| Green LED | `9` |
+| Red LED | `10` |
+| Servo Motor Signal | `13` |
 
-## How to run
+## How to Run
 
-**Arduino IDE**
-1. Install the `Keypad` library (by Mark Stanley and Alexander Brevig) from the Library Manager. Also install `LiquidCrystal` and `Servo` if they are missing.
+### Arduino IDE
+1. Install the **Keypad** library (by Mark Stanley and Alexander Brevig) from the Arduino Library Manager. Ensure **LiquidCrystal** and **Servo** are also installed.
 2. Open `SmartDoorLock/SmartDoorLock.ino`.
-3. Select **Arduino Uno** and your port, then upload.
+3. Select **Arduino Uno** and your active COM port, then click **Upload**.
 
-**Tinkercad:** wire the circuit as in the table, paste the sketch into the code editor (Text mode) and start the simulation.
+### Tinkercad Circuits
+1. Wire the components according to the pin connections table above.
+2. Paste the sketch into the Tinkercad Code Editor (**Text** mode).
+3. Click **Start Simulation**.
 
-The demo PIN is `1245`.
+> **Default Demo PIN:** `1245`
 
-## Flowchart
+## System Behavior & Expected Output
 
-<img src="images/flowchart.png" alt="Flowchart" width="500">
-
-## Sample output (Tinkercad)
-
-| Startup | Waiting for PIN |
-|---|---|
-| ![Startup](images/01-startup.png) | ![Enter password](images/02-enter-password.png) |
-| **Correct PIN** | **Wrong PIN** |
-| ![Granted](images/03-access-granted.png) | ![Wrong](images/04-wrong-password.png) |
+| Stage | LCD Message | Servo State | LED & Buzzer Status |
+|---|---|---|---|
+| **Startup** | `Smart Home Lock` | `0°` (Locked) | LEDs OFF, silent (2s) |
+| **Ready** | `Enter Password` | `0°` (Locked) | LEDs OFF, awaiting 4 digits |
+| **Correct PIN (`1245`)** | `Access Granted` | `90°` (Unlocked for 5s, then `0°`) | Green LED ON + short confirmation beep |
+| **Wrong PIN** | `Wrong Password` | `0°` (Remains Locked) | Red LED ON + low warning tone (1s) |
 
 ## Limitations
 
-- The PIN is hardcoded and shown on the LCD as you type.
-- There is no lockout after repeated wrong attempts.
+- The master PIN is hardcoded in the sketch and entered digits are displayed directly on the LCD.
+- There is no temporary lockout mechanism after multiple consecutive incorrect attempts.
 
-## Future scope
+## Future Scope
 
-IoT/cloud monitoring, biometric authentication, a mobile app, solar power, and multi-user control for larger buildings.
+- **IoT & Cloud Monitoring:** Remote locking/unlocking and live access logs via Wi-Fi/ESP32.
+- **Biometric Authentication:** Adding fingerprint or RFID scanners for multi-factor security.
+- **Mobile App Connectivity:** Dynamic user permissions and temporary digital guest PINs.
+- **Power & Scalability:** Solar/battery backup for off-grid use and centralized control for larger buildings.
 
 ## Author
 
-Koyena Ghorui, NIELIT A-Level project
+**Koyena Ghorui**  
+NIELIT A-Level Project | [GitHub](https://github.com/Koyena29)
